@@ -1,7 +1,9 @@
 import os
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 from app.routes import router
+from app.routes.frontend import router as frontend_router
 
 load_dotenv()
 
@@ -10,6 +12,7 @@ app = FastAPI(
     version="0.1.0",
 )
 
+app.include_router(frontend_router)
 app.include_router(router, prefix="/api/v1")
 
 
